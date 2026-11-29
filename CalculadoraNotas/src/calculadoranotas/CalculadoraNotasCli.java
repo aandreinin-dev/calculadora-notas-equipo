@@ -43,8 +43,31 @@ public class CalculadoraNotasCli {
                             "Las notas deben estar entre 0 y 5.");
                 }
 
-            } else if (opcion >= 2 && opcion <= 4) {
-                System.out.println("Funcionalidad pendiente.");
+            } else if (opcion == 2) {
+                System.out.print("Ingrese el promedio del estudiante: ");
+                double promedio = entrada.nextDouble();
+
+                System.out.print("Ingrese la nota minima para aprobar: ");
+                double notaMinima = entrada.nextDouble();
+
+    if (promedio >= 0 && promedio <= 5
+            && notaMinima >= 0 && notaMinima <= 5) {
+
+        boolean aprueba = CalculadoraNotas.verificarAprobacion(
+                promedio, notaMinima);
+
+        if (aprueba) {
+            System.out.println("El estudiante aprueba la asignatura.");
+        } else {
+            System.out.println("El estudiante reprueba la asignatura.");
+        }
+
+    } else {
+        System.out.println("Las notas deben estar entre 0 y 5.");
+    }
+
+} else if (opcion == 3 || opcion == 4) {
+    System.out.println("Funcionalidad pendiente.");
 
             } else if (opcion == 5) {
                 System.out.println("Programa finalizado.");
