@@ -19,10 +19,36 @@ public class CalculadoraNotasCli {
 
             opcion = entrada.nextInt();
 
-            if (opcion >= 1 && opcion <= 4) {
+            if (opcion == 1) {
+                System.out.print("Ingrese la nota 1: ");
+                double nota1 = entrada.nextDouble();
+
+                System.out.print("Ingrese la nota 2: ");
+                double nota2 = entrada.nextDouble();
+
+                System.out.print("Ingrese la nota 3: ");
+                double nota3 = entrada.nextDouble();
+
+                if (nota1 >= 0 && nota1 <= 5
+                        && nota2 >= 0 && nota2 <= 5
+                        && nota3 >= 0 && nota3 <= 5) {
+
+                    double promedio = CalculadoraNotas.calcularPromedio(
+                            nota1, nota2, nota3);
+
+                    System.out.println(
+                            "El promedio del estudiante es: " + promedio);
+                } else {
+                    System.out.println(
+                            "Las notas deben estar entre 0 y 5.");
+                }
+
+            } else if (opcion >= 2 && opcion <= 4) {
                 System.out.println("Funcionalidad pendiente.");
+
             } else if (opcion == 5) {
                 System.out.println("Programa finalizado.");
+
             } else {
                 System.out.println("Opcion no valida.");
             }
