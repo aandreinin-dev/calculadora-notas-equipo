@@ -17,4 +17,15 @@ public class CalculadoraNotas {
         return false;
     }
 }
+    public static double calcularNotaNecesaria(
+        double notaActual, double notaMinima, double porcentajeFaltante) {
+
+    double pesoFaltante = porcentajeFaltante / 100;
+    double pesoRealizado = 1 - pesoFaltante;
+
+    double notaNecesaria =
+            (notaMinima - notaActual * pesoRealizado) / pesoFaltante;
+
+    return notaNecesaria;
+}
 }
