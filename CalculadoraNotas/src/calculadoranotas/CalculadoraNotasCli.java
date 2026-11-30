@@ -66,7 +66,38 @@ public class CalculadoraNotasCli {
         System.out.println("Las notas deben estar entre 0 y 5.");
     }
 
-} else if (opcion == 3 || opcion == 4) {
+} else if (opcion == 3) {
+    System.out.print("Ingrese el promedio de las evaluaciones realizadas: ");
+    double notaActual = entrada.nextDouble();
+
+    System.out.print("Ingrese la nota minima para aprobar: ");
+    double notaMinima = entrada.nextDouble();
+
+    System.out.print("Ingrese el porcentaje faltante, ejemplo 40: ");
+    double porcentajeFaltante = entrada.nextDouble();
+
+    if (notaActual >= 0 && notaActual <= 5
+            && notaMinima >= 0 && notaMinima <= 5
+            && porcentajeFaltante > 0 && porcentajeFaltante <= 100) {
+
+        double notaNecesaria = CalculadoraNotas.calcularNotaNecesaria(
+                notaActual, notaMinima, porcentajeFaltante);
+
+        if (notaNecesaria <= 0) {
+            System.out.println("Con una nota de 0 ya alcanza para aprobar.");
+        } else if (notaNecesaria > 5) {
+            System.out.println("Necesita una nota de: " + notaNecesaria);
+            System.out.println("No es posible aprobar con una nota maxima de 5.");
+        } else {
+            System.out.println("La nota necesaria es: " + notaNecesaria);
+        }
+
+    } else {
+        System.out.println(
+                "Las notas deben estar entre 0 y 5 y el porcentaje debe ser mayor que 0 y hasta 100.");
+    }
+
+} else if (opcion == 4) {
     System.out.println("Funcionalidad pendiente.");
 
             } else if (opcion == 5) {
