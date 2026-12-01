@@ -28,4 +28,19 @@ public class CalculadoraNotas {
 
     return notaNecesaria;
 }
+    
+public static String clasificarDesempeno(double nota) {
+
+    if (nota < 3) {
+        return "Bajo";
+    } else if (nota < 4) {
+        return "Basico";
+    } else if (nota < 4.5) {
+        return "Alto";
+    } else {
+        return "Superior";
+    }
+}
+   
+
 }
