@@ -98,7 +98,16 @@ public class CalculadoraNotasCli {
     }
 
 } else if (opcion == 4) {
-    System.out.println("Funcionalidad pendiente.");
+    System.out.print("Ingrese la nota para clasificar el desempeno: ");
+    double nota = entrada.nextDouble();
+
+    if (nota >= 0 && nota <= 5) {
+        String desempeno = CalculadoraNotas.clasificarDesempeno(nota);
+
+        System.out.println("Desempeno: " + desempeno);
+    } else {
+        System.out.println("La nota debe estar entre 0 y 5.");
+    }
 
             } else if (opcion == 5) {
                 System.out.println("Programa finalizado.");
